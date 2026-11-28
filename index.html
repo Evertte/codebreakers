@@ -40,9 +40,9 @@
       error.textContent = 'The game could not load. Try refreshing in a desktop browser.\n' + message;
     }
     const config = {
-      dataUrl: 'Build/d31f8da8fc3b962e988ac27176afc4ca.data.unityweb',
+      dataUrl: 'Build/824ebcd3b30db11f08dd73af56f6f91f.data.unityweb',
       frameworkUrl: 'Build/52602579e8be9c5a06593d7b8d7b8ebf.framework.js.unityweb',
-      codeUrl: 'Build/57a17d4ca5a52ecaea570311d85ee0fa.wasm.unityweb',
+      codeUrl: 'Build/570790f845e64051e3112ab5362f24ff.wasm.unityweb',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: 'Codebreakers',
       productName: 'CODEBREAKERS',
@@ -51,7 +51,7 @@
       showBanner: (message, type) => { if (type === 'error') showError(message); else console.warn(message); }
     };
     const loader = document.createElement('script');
-    loader.src = 'Build/8259545af207375fabb004091764787a.loader.js';
+    loader.src = 'Build/f023df5766c11a43ce16fe02f5184616.loader.js';
     loader.onerror = () => showError('Unable to download the game loader.');
     loader.onload = () => createUnityInstance(canvas, config, value => { progress.value = value; })
       .then(() => {
