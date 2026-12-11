@@ -10,7 +10,7 @@ COMMANDS = {'move_left': 1, 'move_right': 1, 'move_toward': 1, 'move_away': 1,
             'punch': 0, 'kick': 0, 'block': 1, 'wait': 1}
 FIELDS = {'enemy': {'health', 'distance', 'is_attacking', 'is_blocking', 'is_recovering'},
           'fighter': {'health'}}
-LESSON_FIELDS = {'loops': {'exchanges_left'}, 'functions': {'target_distance'},
+LESSON_FIELDS = {'loops': {'exchanges_left', 'has_sword', 'is_sword_attack'}, 'functions': {'target_distance'},
                  'classes': {'style', 'step_hint', 'exchanges_left'}}
 ALLOWED = (ast.Module, ast.Assign, ast.AugAssign, ast.Expr, ast.If, ast.For, ast.While,
            ast.FunctionDef, ast.Return, ast.arguments, ast.arg,
