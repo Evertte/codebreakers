@@ -7,6 +7,7 @@ import math
 import operator
 
 COMMANDS = {'move_left': 1, 'move_right': 1, 'move_toward': 1, 'move_away': 1,
+            'move_up': 0, 'move_down': 0,
             'punch': 0, 'kick': 0, 'block': 1, 'wait': 1}
 FIELDS = {'enemy': {'health', 'distance', 'is_attacking', 'is_blocking', 'is_recovering'},
           'fighter': {'health'}}
