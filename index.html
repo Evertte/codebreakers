@@ -3,11 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17231c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="StreamingAssets/WebApp/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="StreamingAssets/WebApp/icon-192.png">
   <title>CODEBREAKERS</title>
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #17231c; color: #f2f0df; font: 15px system-ui, sans-serif; }
     #game { position: relative; width: 100%; height: calc(100vh - 30px); height: calc(100dvh - 30px); }
+    .immersive { overscroll-behavior: none; }
+    .immersive #game {
+      height: 100vh;
+      height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .immersive footer { display: none; }
     canvas { width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
     #loading { position: absolute; inset: 0; display: grid; place-content: center; gap: 16px; text-align: center; background: #17231c; }
     #loading[hidden] { display: none; }
@@ -16,6 +28,13 @@
     footer { height: 30px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
     a { color: inherit; font: inherit; }
     footer a { color: #d8dbc9; }
+    #display-menu { width: min(390px, 84vw); max-height: 85vh; max-height: 85dvh; padding: 20px; border: 1px solid #73846c; border-radius: 10px; background: #17231c; color: inherit; }
+    #display-menu::backdrop { background: rgb(8 17 15 / 76%); }
+    #display-menu h1 { margin: 0 0 14px; font-size: 1.3rem; }
+    #display-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    #display-menu button { border: 1px solid #73846c; border-radius: 5px; min-height: 44px; padding: 6px 12px; background: #29382e; color: inherit; font: inherit; cursor: pointer; }
+    #display-menu #fullscreen-button { background: #c0d3a7; color: #132017; font-weight: 650; }
+    #display-menu a { display: inline-block; padding: 10px 0 0; color: #d8dbc9; }
   </style>
 </head>
 <body>
@@ -28,11 +47,78 @@
     </div>
   </main>
   <footer><a href="credits.html" target="_blank" rel="noopener">Credits</a></footer>
+  <dialog id="display-menu" aria-labelledby="display-title">
+    <h1 id="display-title">Play CODEBREAKERS</h1>
+    <div id="display-actions">
+      <button id="fullscreen-button" type="button">Full screen</button>
+      <button id="browser-button" type="button">Play in browser</button>
+    </div>
+    <p id="display-help" role="status" hidden></p>
+    <a href="credits.html" target="_blank" rel="noopener">Credits</a>
+  </dialog>
   <script>
+    const page = document.documentElement;
     const canvas = document.querySelector('#unity-canvas');
     const loading = document.querySelector('#loading');
     const progress = document.querySelector('#progress');
     const error = document.querySelector('#error');
+    const displayMenu = document.querySelector('#display-menu');
+    const displayHelp = document.querySelector('#display-help');
+    const phoneSize = matchMedia('(max-width: 600px) and (max-height: 1200px), (max-height: 600px) and (max-width: 1200px)');
+    const touchPointer = matchMedia('(pointer: coarse)');
+    const installedDisplay = matchMedia('(display-mode: standalone), (display-mode: fullscreen)');
+    let playInBrowser = false;
+
+    function updateDisplay() {
+      const phone = phoneSize.matches && (touchPointer.matches || navigator.maxTouchPoints >= 2);
+      const fullscreen = Boolean(document.fullscreenElement);
+      const installed = installedDisplay.matches || navigator.standalone === true;
+      page.classList.toggle('immersive', phone || fullscreen || installed);
+      const showMenu = phone && !fullscreen && !installed && !playInBrowser;
+      if (showMenu && !displayMenu.open) displayMenu.showModal();
+      else if (!showMenu && displayMenu.open) displayMenu.close();
+    }
+
+    function continueInBrowser() {
+      playInBrowser = true;
+      updateDisplay();
+      canvas.focus();
+    }
+
+    function showInstallHelp() {
+      displayHelp.hidden = false;
+      displayHelp.textContent = /iPhone|iPad|iPod/.test(navigator.userAgent)
+        ? 'In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then launch Codebreakers from its icon.'
+        : 'Open your browser menu and choose Install or Add to Home screen, if available. Then launch Codebreakers from its icon.';
+    }
+
+    document.querySelector('#fullscreen-button').addEventListener('click', async () => {
+      if (!document.fullscreenEnabled || !page.requestFullscreen) {
+        showInstallHelp();
+        return;
+      }
+      try {
+        await page.requestFullscreen({ navigationUI: 'hide' });
+      } catch {
+        showInstallHelp();
+        return;
+      }
+      updateDisplay();
+      canvas.focus();
+      // The game also shows a rotate prompt when the browser controls orientation.
+      if (screen.orientation && screen.orientation.lock)
+        screen.orientation.lock('landscape').catch(() => {});
+    });
+    document.querySelector('#browser-button').addEventListener('click', continueInBrowser);
+    displayMenu.addEventListener('cancel', event => {
+      event.preventDefault();
+      continueInBrowser();
+    });
+    document.addEventListener('fullscreenchange', updateDisplay);
+    for (const query of [phoneSize, touchPointer, installedDisplay])
+      query.addEventListener('change', updateDisplay);
+    updateDisplay();
+
     function showError(message) {
       loading.hidden = false;
       progress.hidden = true;
@@ -40,7 +126,7 @@
       error.textContent = 'The game could not load. Try refreshing in a desktop browser.\n' + message;
     }
     const config = {
-      dataUrl: 'Build/0b2567b97e5ffa7c059adf2e5e1451e2.data.unityweb',
+      dataUrl: 'Build/a1f567f287d94f4873e34cf3c7048c4a.data.unityweb',
       frameworkUrl: 'Build/329b0a33e7910ff7ae3cde007d5da81e.framework.js.unityweb',
       codeUrl: 'Build/b48e7f6350cd64083b5de0eb76e8d674.wasm.unityweb',
       streamingAssetsUrl: 'StreamingAssets',
@@ -56,7 +142,7 @@
     loader.onload = () => createUnityInstance(canvas, config, value => { progress.value = value; })
       .then(() => {
         loading.hidden = true;
-        canvas.focus();
+        if (!displayMenu.open) canvas.focus();
       }).catch(showError);
     document.body.appendChild(loader);
   </script>
