@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="StreamingAssets/WebApp/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="StreamingAssets/WebApp/icon-192.png">
   <link rel="apple-touch-icon" href="StreamingAssets/WebApp/icon-192.png">
   <title>CODEBREAKERS</title>
   <style>
@@ -126,9 +127,9 @@
       error.textContent = 'The game could not load. Try refreshing in a desktop browser.\n' + message;
     }
     const config = {
-      dataUrl: 'Build/cc3c68f628fd07715358e016f48e0da5.data.unityweb',
-      frameworkUrl: 'Build/9572fc7c6dc4dd6f2216088aa9460f6b.framework.js.unityweb',
-      codeUrl: 'Build/7b4fb396e34d3cd9a4cdde0a431f62cc.wasm.unityweb',
+      dataUrl: 'Build/6e19e5c1f8365a548866edf4456b229b.data.unityweb',
+      frameworkUrl: 'Build/ea8d7fa10c7e24efa5bae4d268fa6439.framework.js.unityweb',
+      codeUrl: 'Build/bd7b3470547e2c0af6f832e566cfae1b.wasm.unityweb',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: 'Codebreakers',
       productName: 'CODEBREAKERS',
@@ -137,7 +138,7 @@
       showBanner: (message, type) => { if (type === 'error') showError(message); else console.warn(message); }
     };
     const loader = document.createElement('script');
-    loader.src = 'Build/1ff9bb643c5c572ca028cbff3e836d2f.loader.js';
+    loader.src = 'Build/c4b552cef9e011ff23091641c97fc36f.loader.js';
     loader.onerror = () => showError('Unable to download the game loader.');
     loader.onload = () => createUnityInstance(canvas, config, value => { progress.value = value; })
       .then(() => {
