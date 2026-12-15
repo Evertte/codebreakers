@@ -2,6 +2,10 @@
 
 These records describe assets retained in the current MissionBoard, FightingArena and ConditionsArena game. Retain the relevant attribution and bundled notices in distributions.
 
+## Fight sounds
+
+The arena impacts and Ninja night market mixes use [37 hits/punches](https://opengameart.org/content/37-hitspunches) by Independent.nu, submitted by qubodup under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The Ninja fight adds synthesized air, percussion and room reflections. The ArenaPulse music loop was composed for CODEBREAKERS.
+
 ## Floating Island Stage
 
 "Floating Island Stage" by [Umar on Sketchfab](https://sketchfab.com/3d-models/floating-island-stage-d2855c10e9944c89892bb49a5973435f), licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
