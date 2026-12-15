@@ -106,9 +106,6 @@
       }
       updateDisplay();
       canvas.focus();
-      // The game also shows a rotate prompt when the browser controls orientation.
-      if (screen.orientation && screen.orientation.lock)
-        screen.orientation.lock('landscape').catch(() => {});
     });
     document.querySelector('#browser-button').addEventListener('click', continueInBrowser);
     displayMenu.addEventListener('cancel', event => {
@@ -127,9 +124,9 @@
       error.textContent = 'The game could not load. Try refreshing in a desktop browser.\n' + message;
     }
     const config = {
-      dataUrl: 'Build/e441f8e94bbe18e0ea13458ce587f759.data.unityweb',
-      frameworkUrl: 'Build/c1a1e2b9cda48616837c576f20f73b85.framework.js.unityweb',
-      codeUrl: 'Build/aa77102414d7c263349b73fe6e7c626a.wasm.unityweb',
+      dataUrl: 'Build/6d9c91a3a06546d16eab921ab3e87d8a.data.unityweb',
+      frameworkUrl: 'Build/a7ca1687dc70840beebf1bb47603170f.framework.js.unityweb',
+      codeUrl: 'Build/8abeff551b1b860cdc5d9295747fa701.wasm.unityweb',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: 'Codebreakers',
       productName: 'CODEBREAKERS',
@@ -138,7 +135,7 @@
       showBanner: (message, type) => { if (type === 'error') showError(message); else console.warn(message); }
     };
     const loader = document.createElement('script');
-    loader.src = 'Build/8b26eabe264840164586fabc7dc8a2de.loader.js';
+    loader.src = 'Build/23d3da92272ea4596ea5ab1e33e96500.loader.js';
     loader.onerror = () => showError('Unable to download the game loader.');
     loader.onload = () => createUnityInstance(canvas, config, value => { progress.value = value; })
       .then(() => {
