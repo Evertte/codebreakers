@@ -38,3 +38,11 @@ Vanguard and Blade mission portraits are in-Unity renders of those same models a
 - Bundled **CPython 3.12.7** and standard library: source https://github.com/python/cpython/tree/v3.12.7. Python license and historical notices retained in `Python-LICENSE.txt` alongside the runtime.
 - `pyodide.js`, `pyodide.asm.js`, `pyodide.asm.wasm`, `python_stdlib.zip`, and `pyodide-lock.json` are redistributed runtime dependencies, not character/art assets. No optional Pyodide packages are loaded. A SHA-256 manifest is stored alongside them.
 - CODEBREAKERS' AST instrumentation, game API bridge, course text and tests are original project code. The course supports a documented subset of Python syntax and a restricted game API. Desktop review uses an installed Python 3 interpreter; browser builds contain the interpreter.
+
+## Old Port tournament map
+
+The harbour background and interface artwork in `Assets/Codebreakers/Resources/OldPort` were generated for Codebreakers with OpenAI image generation. MapAtlas is the original chapter concept. Harbour is a second, wider composition with the market pier, island dojo and freight terminal separated by open water. Unity draws the animated route, lighting, selection and progress from the live tournament state.
+
+## Ninja waterfront arena
+
+The Old Port ground-level concept and the two matching paintings in `Assets/Codebreakers/Resources/OldPort` were generated for Codebreakers with OpenAI image generation. Pier supplies the waterfront and deck. Ringside supplies the banner and spectator artwork for the animated meshes. Both fighters, their animations and the gameplay interface are rendered by the game.
